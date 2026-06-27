@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺南文史互動題庫</title>
+  <meta name="description" content="互動式臺南文史題庫，幫助您透過重覆練習答錯的題目，快速掌握臺南的歷史與文化。">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="logo" id="header-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+        <path d="M12 6v6l4 2"/>
+      </svg>
+      <span>臺南文史題庫</span>
+    </div>
+    
+    <div class="stats-badge-container">
+      <div class="badge correct" title="累計答對題數">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="global-correct-count">0</span>
+      </div>
+      <div class="badge incorrect" title="錯題本待挑戰題數">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+        <span id="global-wrong-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main>
+    
+    <!-- ================= VIEW 1: HOME ================= -->
+    <section id="view-home" class="panel view active">
+      <div class="home-title">
+        <h1>臺南文史互動題庫</h1>
+        <p>探索府城歷史與文化風情，重複挑戰錯題直至滿分！</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card primary-border">
+          <div class="stat-num" id="stat-completed-percent">0%</div>
+          <div class="stat-label">題庫完成率</div>
+        </div>
+        <div class="stat-card success-border">
+          <div class="stat-num" id="stat-mastered">0</div>
+          <div class="stat-label">已答對題數</div>
+        </div>
+        <div class="stat-card danger-border">
+          <div class="stat-num" id="stat-wrong-books">0</div>
+          <div class="stat-label">錯題本題數</div>
+        </div>
+      </div>
+
+      <!-- Modes Selection -->
+      <div class="modes-container">
+        <!-- Random Mode -->
+        <div class="mode-card" id="mode-random">
+          <div class="mode-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+          </div>
+          <h3>隨機練習</h3>
+          <p>隨機挑選 20 題進行練習，適合快速測試您的臺南歷史實力。</p>
+        </div>
+
+        <!-- Full Mode -->
+        <div class="mode-card" id="mode-full">
+          <div class="mode-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <h3>完整挑戰</h3>
+          <p>循序漸進挑戰全部 300 題文史題庫，完整且有系統的學習。</p>
+        </div>
+
+        <!-- Wrong Quiz Review Mode -->
+        <div class="mode-card wrong-mode disabled" id="mode-review">
+          <span class="mode-badge" id="wrong-badge" style="display: none;">0</span>
+          <div class="mode-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <h3>錯題本再挑戰</h3>
+          <p>針對您之前答錯的題目進行重新練習，答對後即會從錯題本移出。</p>
+        </div>
+
+        <!-- Browse Mode -->
+        <div class="mode-card browse-mode" id="mode-browse">
+          <div class="mode-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3>瀏覽題庫</h3>
+          <p>搜尋並查看所有 300 道題目與正確答案，並可依據答題狀態篩選。</p>
+        </div>
+      </div>
+
+      <!-- Reset Stats Button -->
+      <button class="reset-btn" id="btn-reset-stats">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+          <path d="M3 21v-5h5"/>
+        </svg>
+        重置所有答題歷史記錄
+      </button>
+    </section>
+
+    <!-- ================= VIEW 2: QUIZ ================= -->
+    <section id="view-quiz" class="panel view">
+      <div class="quiz-header">
+        <button class="back-btn" id="quiz-back-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          回首頁
+        </button>
+        <span class="quiz-info-label" id="quiz-title-label">隨機練習模式</span>
+      </div>
+
+      <!-- Progress Tracking -->
+      <div class="progress-container">
+        <div class="progress-info">
+          <span id="quiz-progress-text">第 1 題，共 20 題</span>
+          <span id="quiz-progress-percent">5%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="active-question-card">
+        <div class="question-text" id="quiz-question-text">
+          載入中，請稍候...
+        </div>
+        <div class="options-list">
+          <button class="option-btn" data-option="A">
+            <span class="option-prefix">A</span>
+            <span class="option-text" id="opt-text-a">選項 A 載入中...</span>
+          </button>
+          <button class="option-btn" data-option="B">
+            <span class="option-prefix">B</span>
+            <span class="option-text" id="opt-text-b">選項 B 載入中...</span>
+          </button>
+          <button class="option-btn" data-option="C">
+            <span class="option-prefix">C</span>
+            <span class="option-text" id="opt-text-c">選項 C 載入中...</span>
+          </button>
+          <button class="option-btn" data-option="D">
+            <span class="option-prefix">D</span>
+            <span class="option-text" id="opt-text-d">選項 D 載入中...</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Box -->
+      <div class="feedback-box" id="quiz-feedback-box">
+        <div class="feedback-title" id="feedback-title">
+          <!-- Dynamically populated icon and title -->
+        </div>
+        <div class="feedback-detail" id="feedback-detail">
+          <!-- Explanation / Correct answer -->
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button class="primary-btn" id="btn-next-question" style="display: none;">
+          <span>下一題</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: SUMMARY ================= -->
+    <section id="view-summary" class="panel view">
+      <div class="summary-container">
+        <div class="trophy-glow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/>
+            <path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"/>
+          </svg>
+        </div>
+        
+        <h2 class="summary-title" id="summary-title-text">練習完成！</h2>
+        <p class="summary-subtitle" id="summary-subtitle-text">非常棒的嘗試！以下是本次練習的統計數據。</p>
+
+        <!-- Stats Circle Grid -->
+        <div class="stats-circle-container">
+          <div class="circle-stat success-circle">
+            <div class="circle-outer" id="sum-correct-num">0</div>
+            <div class="circle-label">答對題數</div>
+          </div>
+          <div class="circle-stat danger-circle">
+            <div class="circle-outer" id="sum-wrong-num">0</div>
+            <div class="circle-label">答錯題數</div>
+          </div>
+          <div class="circle-stat rate-circle">
+            <div class="circle-outer" id="sum-rate-percent">0%</div>
+            <div class="circle-label">本次正確率</div>
+          </div>
+        </div>
+
+        <!-- Wrong Questions list inside this round -->
+        <div class="summary-wrong-list" id="round-wrong-container" style="display: none;">
+          <h4>本次答錯題目（已自動記錄至錯題本）：</h4>
+          <div id="round-wrong-list">
+            <!-- Wrong question items loaded here -->
+          </div>
+        </div>
+
+        <!-- Button Group -->
+        <div class="btn-group">
+          <button class="secondary-btn" id="btn-sum-home">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            回首頁
+          </button>
+          <button class="primary-btn" id="btn-sum-retry">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            再練習一次
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: BROWSE ================= -->
+    <section id="view-browse" class="panel view">
+      <div class="browse-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <button class="back-btn" id="browse-back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            回首頁
+          </button>
+          <span class="quiz-info-label">題庫瀏覽器</span>
+        </div>
+        
+        <!-- Search and Filters row -->
+        <div class="search-filter-row">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="browse-search-input" placeholder="搜尋題目關鍵字 (例如: 赤崁樓, 西拉雅)...">
+          </div>
+          
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">全部 (300)</button>
+            <button class="filter-btn" data-filter="unattempted">未答</button>
+            <button class="filter-btn" data-filter="correct">答對</button>
+            <button class="filter-btn" data-filter="incorrect">答錯</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Cards List Container -->
+      <div class="questions-list-container" id="browse-list-container">
+        <!-- Dynamic list of question cards -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer>
+    <p>© 2026 臺南文史題庫 互動練習系統 | 基於 114 年臺南文史題庫修訂版製作</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
